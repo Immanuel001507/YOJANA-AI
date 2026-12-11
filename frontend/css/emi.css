@@ -1,0 +1,335 @@
+/* New NSFDC Scheme-driven EMI Calculator Styling */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+.emi-view-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 40px;
+}
+
+.calculator-container {
+  width: 100%;
+  max-width: 580px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 2px solid #e1ecfa;
+  box-shadow: 0 12px 36px rgba(37, 99, 235, 0.08);
+  overflow: visible;
+  position: relative;
+  font-family: 'Nunito', sans-serif;
+}
+
+.calculator-card {
+  padding: 32px 36px;
+}
+
+.calc-title {
+  color: #0c1a4b;
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 15px;
+  font-family: 'Nunito', sans-serif;
+}
+
+.title-divider {
+  border: 0;
+  height: 1px;
+  background: #eef2fa;
+  margin-bottom: 25px;
+}
+
+.calculator-card .form-group {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.calculator-card .form-group > label, 
+.calculator-card .slider-header label {
+  display: block;
+  color: #4b5563;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+/* Custom Dropdown */
+.form-group.dropdown-group-active {
+  z-index: 9999 !important;
+  position: relative !important;
+}
+
+.custom-dropdown {
+  position: relative;
+  width: 100%;
+  z-index: 10;
+}
+
+.custom-dropdown.active {
+  z-index: 9999 !important;
+}
+
+.dropdown-selected {
+  background: #f7f9fd;
+  border: 1px solid #d4e0f9;
+  border-radius: 8px;
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: #0c1a4b;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.dropdown-selected * {
+  pointer-events: none;
+}
+
+.dropdown-selected:hover {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+}
+
+.dropdown-selected svg {
+  transition: transform 0.3s ease;
+}
+
+.custom-dropdown.active .dropdown-selected {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.custom-dropdown.active .dropdown-selected svg {
+  transform: rotate(180deg);
+}
+
+.dropdown-options {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22) !important;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 10000 !important;
+  max-height: 260px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.custom-dropdown.active .dropdown-options {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) !important;
+}
+
+.dropdown-option {
+  padding: 12px 16px;
+  cursor: pointer;
+  color: #1e293b;
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.15s, color 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  position: relative;
+  z-index: 10001 !important;
+}
+
+.dropdown-option:last-child {
+  border-bottom: none;
+}
+
+.dropdown-option:hover,
+.dropdown-option.selected {
+  background-color: #eff6ff !important;
+  background: #eff6ff !important;
+  color: #2563eb !important;
+  font-weight: 700;
+}
+
+/* Sliders */
+.slider-group {
+  margin-top: 28px;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.input-with-symbol {
+  display: flex;
+  align-items: center;
+  color: #0c1a4b;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.input-with-symbol input {
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0c1a4b;
+  width: 110px;
+  text-align: right;
+  outline: none;
+  font-family: 'Nunito', sans-serif;
+}
+
+.symbol {
+  margin-left: 2px;
+  margin-right: 2px;
+}
+
+.tenure-input {
+  display: flex;
+  align-items: center;
+}
+
+.tenure-input input {
+  width: 44px;
+}
+
+.tenure-select {
+  border: none;
+  background: transparent;
+  color: #0c1a4b;
+  font-size: 18px;
+  font-weight: 800;
+  outline: none;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  margin-left: 5px;
+  appearance: none;
+}
+
+.custom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  background: #c3d7f9;
+  border-radius: 3px;
+  outline: none;
+}
+
+.custom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2563eb;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+}
+
+.custom-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2563eb;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+}
+
+.custom-slider:disabled {
+  opacity: 0.6;
+}
+.custom-slider:disabled::-webkit-slider-thumb {
+  cursor: not-allowed;
+}
+
+/* Footer Results */
+.results-footer {
+  background: #2563eb;
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 20px;
+  color: white;
+  border-top: 1px solid #1d4ed8;
+}
+
+.result-box {
+  text-align: center;
+  flex: 1;
+}
+
+.result-value {
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.result-label {
+  font-size: 12px;
+  color: #dbeafe;
+  font-weight: 600;
+}
+
+.results-footer .divider {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.25);
+  margin: 0 10px;
+}
+
+/* Mobile & Tablet Responsiveness */
+@media (max-width: 640px) {
+  .calculator-card {
+    padding: 20px 18px;
+  }
+
+  .calc-title {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .slider-header label {
+    font-size: 13px;
+  }
+
+  .input-with-symbol input {
+    font-size: 16px;
+    width: 90px;
+  }
+
+  .results-footer {
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px 16px;
+    align-items: center;
+  }
+
+  .results-footer .divider {
+    width: 100%;
+    height: 1px;
+    margin: 0;
+  }
+
+  .result-value {
+    font-size: 18px;
+  }
+}
